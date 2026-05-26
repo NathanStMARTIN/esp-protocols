@@ -50,6 +50,9 @@ typedef struct {
             const char *url_path;      /* URL path for DoH service (e.g., "/dns-query") */
         } doh_config;                  /* DNS over HTTPS configuration */
     } protocol_config;                 /* Protocol-specific configuration */
+    
+    /* Interface binding */
+    struct ifreq *if_name;             /* The name of interface for data to go through. Use the default interface without setting */
 } esp_dns_config_t;
 
 typedef struct esp_dns_handle* esp_dns_handle_t;

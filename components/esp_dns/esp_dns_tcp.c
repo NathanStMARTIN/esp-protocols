@@ -133,6 +133,10 @@ err_t dns_resolve_tcp(const esp_dns_handle_t handle, const char *name, ip_addr_t
         return ERR_MEM;
     }
 
+    if (handle->config.if_name != NULL) {
+        esp_transport_tcp_set_interface_name(transport, handle->config.if_name);
+    }
+    
     if (esp_transport_connect(transport, handle->config.dns_server, tcp_port, timeout_ms) < 0) {
         ESP_LOGE(TAG, "TCP connection failed");
         err = ERR_CONN;
